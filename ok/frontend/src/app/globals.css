@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Font tokens */
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-inter);
+
+  /* shadcn color tokens → CSS custom properties */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Sidebar tokens */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Chart tokens */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* OK semantic color tokens */
+  --color-ok-orange: var(--ok-orange);
+  --color-ok-navy: var(--ok-navy);
+  --color-ok-success: var(--ok-success);
+  --color-ok-warning: var(--ok-warning);
+  --color-ok-error: var(--ok-error);
+
+  /* Radius tokens */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Spacing tokens — 4px base unit */
+  --spacing-1: 0.25rem;   /* 4px */
+  --spacing-2: 0.5rem;    /* 8px */
+  --spacing-3: 0.75rem;   /* 12px */
+  --spacing-4: 1rem;      /* 16px */
+  --spacing-6: 1.5rem;    /* 24px */
+  --spacing-8: 2rem;      /* 32px */
+  --spacing-12: 3rem;     /* 48px */
+  --spacing-16: 4rem;     /* 64px */
+}
+
+/* ===== LIGHT MODE (Hanwha Brand) ===== */
+:root {
+  /* Core surfaces */
+  --background: #FFFFFF;
+  --foreground: #272B2F;
+  --card: #FFFFFF;
+  --card-foreground: #272B2F;
+  --popover: #FFFFFF;
+  --popover-foreground: #272B2F;
+
+  /* Primary — Hanwha Orange */
+  --primary: #FA6600;
+  --primary-foreground: #FFFFFF;
+
+  /* Secondary — Hanwha Navy */
+  --secondary: #21364E;
+  --secondary-foreground: #FFFFFF;
+
+  /* Muted surfaces */
+  --muted: #F5F5F5;
+  --muted-foreground: #6B6B6B;
+
+  /* Accent */
+  --accent: #F0F0F0;
+  --accent-foreground: #272B2F;
+
+  /* Destructive — Hanwha Red */
+  --destructive: #DA1720;
+
+  /* Borders & inputs */
+  --border: #E5E5E5;
+  --input: #E5E5E5;
+
+  /* Focus ring — Orange */
+  --ring: #FA6600;
+
+  /* Radius */
+  --radius: 0.625rem;
+
+  /* Chart colors */
+  --chart-1: #FA6600;
+  --chart-2: #21364E;
+  --chart-3: #009CA5;
+  --chart-4: #F8B62B;
+  --chart-5: #6B6B6B;
+
+  /* Sidebar — Navy background in light mode */
+  --sidebar: #21364E;
+  --sidebar-foreground: #E8E8E8;
+  --sidebar-primary: #FA6600;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: rgba(255, 255, 255, 0.1);
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #FA6600;
+
+  /* OK semantic colors */
+  --ok-orange: #FA6600;
+  --ok-navy: #21364E;
+  --ok-success: #009CA5;
+  --ok-warning: #F8B62B;
+  --ok-error: #DA1720;
+}
+
+/* ===== DARK MODE ===== */
+.dark {
+  /* Core surfaces */
+  --background: #1A1D21;
+  --foreground: #E8E8E8;
+  --card: #1A1D21;
+  --card-foreground: #E8E8E8;
+  --popover: #272B2F;
+  --popover-foreground: #E8E8E8;
+
+  /* Primary — Lightened orange for dark mode contrast */
+  --primary: #FF8533;
+  --primary-foreground: #FFFFFF;
+
+  /* Secondary — Lightened navy */
+  --secondary: #2D4A6B;
+  --secondary-foreground: #E8E8E8;
+
+  /* Muted surfaces */
+  --muted: #272B2F;
+  --muted-foreground: #9B9B9B;
+
+  /* Accent */
+  --accent: #272B2F;
+  --accent-foreground: #E8E8E8;
+
+  /* Destructive */
+  --destructive: #DA1720;
+
+  /* Borders & inputs */
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.15);
+
+  /* Focus ring — Lightened orange */
+  --ring: #FF8533;
+
+  /* Chart colors */
+  --chart-1: #FF8533;
+  --chart-2: #2D4A6B;
+  --chart-3: #009CA5;
+  --chart-4: #F8B62B;
+  --chart-5: #9B9B9B;
+
+  /* Sidebar */
+  --sidebar: #1A1D21;
+  --sidebar-foreground: #E8E8E8;
+  --sidebar-primary: #FF8533;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #272B2F;
+  --sidebar-accent-foreground: #E8E8E8;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #FF8533;
+
+  /* OK semantic colors (dark) */
+  --ok-orange: #FF8533;
+  --ok-navy: #2D4A6B;
+  --ok-success: #009CA5;
+  --ok-warning: #F8B62B;
+  --ok-error: #DA1720;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ===== Typography Scale (rem-based) ===== */
+@layer base {
+  .text-display {
+    font-size: 2rem;         /* 32px */
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .text-h1 {
+    font-size: 1.5rem;       /* 24px */
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .text-h2 {
+    font-size: 1.25rem;      /* 20px */
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .text-h3 {
+    font-size: 1rem;          /* 16px */
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .text-body {
+    font-size: 1rem;          /* 16px */
+    font-weight: 400;
+    line-height: 1.65;
+  }
+  .text-body-small {
+    font-size: 0.875rem;      /* 14px */
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .text-caption {
+    font-size: 0.75rem;       /* 12px */
+    font-weight: 500;
+    line-height: 1.4;
+  }
+}
+
+/* ===== Accessibility: Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

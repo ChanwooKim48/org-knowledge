@@ -1,0 +1,3 @@
+This is a sample text file for testing document upload.
+It contains multiple lines of text.
+The extractor should preserve all content.

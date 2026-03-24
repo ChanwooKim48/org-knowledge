@@ -1,0 +1,20 @@
+name: Backend CI
+on:
+  push:
+    paths: ['ok/backend/**']
+  pull_request:
+    paths: ['ok/backend/**']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ok/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run ruff check src/
+      - run: uv run ruff format --check src/
+      - run: uv run mypy src/
+      - run: uv run pytest tests/

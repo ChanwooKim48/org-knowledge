@@ -1,0 +1,28 @@
+# Planning / design
+_bmad/
+_bmad-output/
+design-artifacts/
+
+# Environment / secrets
+.env
+.env.local
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+
+# Node / Next.js
+node_modules/
+.next/
+tsconfig.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
